@@ -7,7 +7,8 @@
 <link rel="icon" href="data:,">
 <title>FORGE Strength Club — Cinematic Gym Website Concept</title>
 <meta name="description" content="A cinematic gym website concept: scroll through the training floor zone by zone, explore classes and memberships, and book a free trial.">
-<link rel="preload" as="image" href="assets/scene-entry.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/scene-entry-m.webp?v=2" media="(max-width:760px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/scene-entry.webp?v=2" media="(min-width:761px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -74,9 +75,13 @@ nav.main + .hactions{margin-left:0}
 .scene{position:absolute;inset:-4%;opacity:0;visibility:hidden;will-change:opacity;background:#1a1712}
 .scene[data-scene="0"]{opacity:1;visibility:visible}
 section[id]{scroll-margin-top:112px}
+.scene picture{position:absolute;inset:0;display:block}
+.phone-cap{display:none}
+#topSentinel{position:absolute;top:0;left:0;width:1px;height:48px;pointer-events:none}
 .scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none}
-.scene .fg{filter:blur(16px) brightness(.82);opacity:.5;transform:scale(1.3);
+.scene .fg{filter:blur(16px) brightness(.82);opacity:0;transition:opacity .6s ease;transform:scale(1.3);
   -webkit-mask-image:linear-gradient(180deg,transparent 52%,#000 92%);mask-image:linear-gradient(180deg,transparent 52%,#000 92%)}
+.scene .fg.on{opacity:.5}
 .grain{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.5;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
 .sweep{position:absolute;inset:-20% -60%;z-index:3;pointer-events:none;opacity:0;
@@ -361,9 +366,46 @@ footer{border-top:1px solid var(--line);background:#080707;padding:70px 0 40px}
   .toast{top:calc(84px + env(safe-area-inset-top,0px));bottom:auto;transform:translate(-50%,-90px)}
   .toast.show{transform:translate(-50%,0)}
 }
+
+/* ---------- phone mode: native stacked tour, no pin/scrub/parallax ---------- */
+@media(max-width:760px){
+  html{scroll-behavior:auto;scroll-snap-type:y proximity}
+  header{transition:background .2s,border-color .2s}
+  .journey{height:auto}
+  .stage{position:relative;height:auto;overflow:visible}
+  .scenes{position:relative;inset:auto;overflow:visible;cursor:default;touch-action:auto;background:var(--bg)}
+  .scene{position:relative;inset:auto;height:100svh;min-height:560px;opacity:1;visibility:visible;will-change:auto;overflow:hidden;scroll-snap-align:start}
+  .scene::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(11,10,9,.22),transparent 22%,transparent 58%,rgba(11,10,9,.55))}
+  .scene .scene-img{transform:none;opacity:0;transition:opacity .45s ease}
+  .scene.in .scene-img{opacity:1}
+  .scene .fg,.grain,.sweep,.overview-word,.scene-tag,.zone-panel,#hotspots,.scroll-progress,.hint,.view-controls{display:none!important}
+  .entry-copy{transition:none;z-index:6}
+  .entry-copy::before{inset:-24px -8px -20px -8px}
+  .phone-cap{display:block;position:absolute;z-index:6;left:16px;right:16px;bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:rgba(14,12,10,.9);border:1px solid var(--line);border-radius:18px;padding:18px;transform:translateY(14px);transition:transform .45s ease}
+  .scene.in .phone-cap{transform:none}
+  .phone-cap .num{font-size:.62rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;font-weight:600}
+  .phone-cap h2{font-size:1.55rem;margin:6px 0 6px}
+  .phone-cap .copy{color:#d8cdb2;font-size:.86rem;line-height:1.5;margin-bottom:10px}
+  .phone-cap ul{list-style:none;display:grid;gap:5px;margin-bottom:14px}
+  .phone-cap li{display:flex;gap:9px;align-items:baseline;font-size:.82rem;color:var(--cream)}
+  .phone-cap li::before{content:"";width:6px;height:6px;background:var(--gold);transform:rotate(45deg);flex:none;position:relative;top:-1px}
+  .phone-cap .row{display:flex;gap:10px;flex-wrap:wrap}
+  .phone-cap .btn{padding:11px 16px;font-size:.64rem;letter-spacing:.16em}
+  .stage-bottom{position:fixed;left:50%;right:auto;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,18px);opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;padding:5px 10px;background:rgba(12,11,9,.92);border:1px solid var(--line);border-radius:999px;z-index:55}
+  body.tour-inview .stage-bottom{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  .dots{margin:0}
+  .dots button{width:34px;height:34px}
+  .marquee-track{animation:none}
+  .reveal{transition:opacity .45s ease,transform .45s ease;transform:translateY(18px)}
+  .section,footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
+  .plans{perspective:none}
+  .plan-card{transform:none;will-change:auto}
+  .coach img,.gal img,.class-row{transition:none}
+}
 </style>
 </head>
 <body id="top">
+<div id="topSentinel" aria-hidden="true"></div>
 <header id="header">
   <div class="wrap hbar">
     <a class="logo" href="#top" aria-label="FORGE home"><b>FORGE<i>.</i></b><span>Strength Club</span></a>
@@ -382,12 +424,12 @@ footer{border-top:1px solid var(--line);background:#080707;padding:70px 0 40px}
 <section class="journey" id="tour" aria-label="Cinematic tour of the gym floor">
   <div class="stage" id="stage">
     <div class="scenes" id="scenes" role="img" aria-label="Photographic tour of the FORGE gym floor. Drag to look around, scroll to move through the zones, or use the dots and zone labels.">
-      <div class="scene" data-scene="0"><img class="scene-img" width="1536" height="1024" decoding="async" src="assets/scene-entry.webp" alt="Wide view of the FORGE training floor — dumbbell wall, squat racks and lifting platforms in warm light" style="object-position:62% 50%" fetchpriority="high"><img class="fg" loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" aria-hidden="true" src="assets/scene-entry.webp" alt="" style="object-position:62% 50%"></div>
-      <div class="scene" data-scene="1"><img class="scene-img" loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" src="assets/scene-performance.webp" alt="Row of lifting platforms and power racks under diamond-shaped ceiling lights" style="object-position:50% 55%"><img class="fg" loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" aria-hidden="true" src="assets/scene-performance.webp" alt="" style="object-position:50% 55%"></div>
-      <div class="scene" data-scene="2"><img class="scene-img" loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" src="assets/scene-engine.webp" alt="Treadmills in a row facing floor-to-ceiling windows" style="object-position:42% 50%"><img class="fg" loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" aria-hidden="true" src="assets/scene-engine.webp" alt="" style="object-position:42% 50%"></div>
-      <div class="scene" data-scene="3"><img class="scene-img" loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" src="assets/scene-grit.webp" alt="Sled track with START line, battle ropes and kettlebells" style="object-position:55% 55%"><img class="fg" loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" aria-hidden="true" src="assets/scene-grit.webp" alt="" style="object-position:55% 55%"></div>
-      <div class="scene" data-scene="4"><img class="scene-img" loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" src="assets/scene-coach.webp" alt="Coach guiding a member through a cable exercise" style="object-position:38% 45%"><img class="fg" loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" aria-hidden="true" src="assets/scene-coach.webp" alt="" style="object-position:38% 45%"></div>
-      <div class="scene" data-scene="5"><img class="scene-img" loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" src="assets/scene-overview.webp" alt="The whole gym floor from above — platforms, racks and machines" style="object-position:50% 55%"><img class="fg" loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" aria-hidden="true" src="assets/scene-overview.webp" alt="" style="object-position:50% 55%"></div>
+      <div class="scene in" data-scene="0"><picture><source media="(max-width:760px)" srcset="assets/scene-entry-m.webp?v=2"><img class="scene-img" width="1600" height="1000" decoding="async" fetchpriority="high" src="assets/scene-entry.webp?v=2" alt="Wide view of the FORGE training floor — dumbbell wall, squat racks and lifting platforms in warm light" style="object-position:62% 50%"></picture><img class="fg" loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" aria-hidden="true" data-src="assets/scene-entry.webp?v=2" alt="" style="object-position:62% 50%"></div>
+      <div class="scene" data-scene="1"><picture><source media="(max-width:760px)" srcset="assets/scene-performance-m.webp?v=2"><img class="scene-img" width="1600" height="1000" decoding="async" loading="lazy" fetchpriority="low" src="assets/scene-performance.webp?v=2" alt="Row of lifting platforms and power racks under diamond-shaped ceiling lights" style="object-position:50% 55%"></picture><img class="fg" loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" aria-hidden="true" data-src="assets/scene-performance.webp?v=2" alt="" style="object-position:50% 55%"></div>
+      <div class="scene" data-scene="2"><picture><source media="(max-width:760px)" srcset="assets/scene-engine-m.webp?v=2"><img class="scene-img" width="1600" height="1000" decoding="async" loading="lazy" fetchpriority="low" src="assets/scene-engine.webp?v=2" alt="Treadmills in a row facing floor-to-ceiling windows" style="object-position:42% 50%"></picture><img class="fg" loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" aria-hidden="true" data-src="assets/scene-engine.webp?v=2" alt="" style="object-position:42% 50%"></div>
+      <div class="scene" data-scene="3"><picture><source media="(max-width:760px)" srcset="assets/scene-grit-m.webp?v=2"><img class="scene-img" width="1600" height="1000" decoding="async" loading="lazy" fetchpriority="low" src="assets/scene-grit.webp?v=2" alt="Sled track with START line, battle ropes and kettlebells" style="object-position:55% 55%"></picture><img class="fg" loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" aria-hidden="true" data-src="assets/scene-grit.webp?v=2" alt="" style="object-position:55% 55%"></div>
+      <div class="scene" data-scene="4"><picture><source media="(max-width:760px)" srcset="assets/scene-coach-m.webp?v=2"><img class="scene-img" width="1600" height="1000" decoding="async" loading="lazy" fetchpriority="low" src="assets/scene-coach.webp?v=2" alt="Coach guiding a member through a cable exercise" style="object-position:38% 45%"></picture><img class="fg" loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" aria-hidden="true" data-src="assets/scene-coach.webp?v=2" alt="" style="object-position:38% 45%"></div>
+      <div class="scene" data-scene="5"><picture><source media="(max-width:760px)" srcset="assets/scene-overview-m.webp?v=2"><img class="scene-img" width="1600" height="1000" decoding="async" loading="lazy" fetchpriority="low" src="assets/scene-overview.webp?v=2" alt="The whole gym floor from above — platforms, racks and machines" style="object-position:50% 55%"></picture><img class="fg" loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" aria-hidden="true" data-src="assets/scene-overview.webp?v=2" alt="" style="object-position:50% 55%"></div>
     </div>
     <div class="grain" aria-hidden="true"></div>
     <div class="sweep" id="sweep" aria-hidden="true"></div>
@@ -396,7 +438,7 @@ footer{border-top:1px solid var(--line);background:#080707;padding:70px 0 40px}
     <div class="entry-copy" id="entryCopy">
       <p class="kicker">FORGE — Strength Club</p>
       <h1>Forge the body.<br><span class="outline">Own the</span> day<em>.</em></h1>
-      <p class="lede">Scroll and the camera walks the floor with you — racks, engine room, grit pit, coach's corner. Drag to look around. Your first session is free.</p>
+      <p class="lede">Scroll through the floor, zone by zone — racks, engine room, grit pit, coach's corner. Your first session is free.</p>
       <div class="hero-cta">
         <button class="btn btn-gold" type="button" id="tourBtn">Take the tour ↓</button>
         <a class="btn btn-ghost" href="#trial">Claim free trial</a>
@@ -431,7 +473,7 @@ footer{border-top:1px solid var(--line);background:#080707;padding:70px 0 40px}
 </section>
 
 <section class="section plans-sec" id="plans">
-  <div class="plans-bg" id="plansBg"><img src="assets/scene-overview.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1600" height="686"></div>
+  <div class="plans-bg" id="plansBg"><img src="assets/scene-overview.webp?v=2" srcset="assets/scene-overview-m.webp?v=2 828w, assets/scene-overview.webp?v=2 1600w" sizes="100vw" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1600" height="686"></div>
   <div class="wrap">
     <div class="sec-head reveal">
       <div><p class="kicker">Membership</p><h2>Pick your<br>weapon.</h2></div>
@@ -500,7 +542,7 @@ footer{border-top:1px solid var(--line);background:#080707;padding:70px 0 40px}
 </section>
 
 <section class="section book-sec" id="trial">
-  <div class="book-bg"><img src="assets/coach-ropes.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1200" height="896"></div>
+  <div class="book-bg"><img src="assets/coach-ropes.webp?v=2" srcset="assets/coach-ropes-m.webp?v=2 828w, assets/coach-ropes.webp?v=2 1200w" sizes="100vw" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1200" height="896"></div>
   <div class="wrap book-grid">
     <div class="book-copy reveal">
       <p class="kicker">Free trial</p>
@@ -555,7 +597,7 @@ footer{border-top:1px solid var(--line);background:#080707;padding:70px 0 40px}
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close">✕</button>
   <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous photo">‹</button>
-  <img id="lbImg" src="assets/scene-entry.webp" alt="Gallery photo" decoding="async" width="1536" height="1024">
+  <img id="lbImg" loading="lazy" src="assets/scene-entry.webp?v=2" alt="Gallery photo" decoding="async" width="1536" height="1024">
   <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next photo">›</button>
   <div class="lb-cap" id="lbCap"></div>
 </div>
@@ -569,6 +611,7 @@ footer{border-top:1px solid var(--line);background:#080707;padding:70px 0 40px}
 "use strict";
 var $=function(s,c){return (c||document).querySelector(s)};
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var PHONE=window.matchMedia("(max-width: 760px)").matches;
 var journey=$("#tour"),stage=$("#stage"),scenesBox=$("#scenes"),panel=$("#zonePanel"),
     entryCopy=$("#entryCopy"),sceneTag=$("#sceneTag"),dotsBox=$("#dots"),
     hotBox=$("#hotspots"),prog=$("#scrollProg"),overviewWord=$("#overviewWord"),
@@ -618,10 +661,10 @@ function smooth(t){t=clamp(t,0,1);return t*t*(3-2*t)}
    its photo has actually loaded and decoded; until then the previous
    scene stays fully visible. A failed photo falls back to the entry
    frame instead of emptiness. */
-var FALLBACK="assets/scene-entry.webp";
+var FALLBACK="assets/scene-entry.webp?v=2";
 var sceneReady=[],sceneReadyAt=[];
 sceneEls.forEach(function(el,i){
-  var img=el.children[0];
+  var img=el.querySelector(".scene-img");
   sceneReady[i]=!!(img.complete&&img.naturalWidth>0);
   sceneReadyAt[i]=sceneReady[i]?0:Infinity;
   img.addEventListener("load",function(){
@@ -630,25 +673,36 @@ sceneEls.forEach(function(el,i){
   img.addEventListener("error",function(){
     if(img.getAttribute("src")!==FALLBACK){
       img.src=FALLBACK;
-      var fg=el.children[1];if(fg)fg.src=FALLBACK;
+      var fg=el.querySelector(".fg");if(fg)fg.src=FALLBACK;
     }else{sceneReady[i]=true;sceneReadyAt[i]=performance.now()}
   });
 });
 /* any other photo on the page that fails also falls back, never a hole */
 document.addEventListener("error",function(e){
   var t=e.target;
-  if(t&&t.tagName==="IMG"&&!t.dataset.fbk&&t.getAttribute("src")!==FALLBACK){
-    t.dataset.fbk="1";t.src=FALLBACK;
+  if(t&&t.tagName==="IMG"&&!t.dataset.fbk&&(t.getAttribute("src")||"").indexOf("scene-entry")<0){
+    t.dataset.fbk="1";
+    var pic=t.closest?t.closest("picture"):null;
+    if(pic){var srcs=pic.querySelectorAll("source");for(var k=0;k<srcs.length;k++)srcs[k].remove()}
+    t.removeAttribute("srcset");t.src=FALLBACK;
   }
 },true);
+if(!PHONE)sceneEls.forEach(function(el){
+  var fg=el.querySelector(".fg");if(!fg)return;
+  fg.addEventListener("load",function(){fg.classList.add("on")});
+  fg.src=fg.getAttribute("data-src");
+  if(fg.complete&&fg.naturalWidth>0)fg.classList.add("on");
+});
 function loadScene(i){
   if(i<0||i>=sceneEls.length)return;
-  var img=sceneEls[i].children[0];
+  var img=sceneEls[i].querySelector(".scene-img");
   if(img.decode&&!sceneReady[i])img.decode().catch(function(){});
 }
 function loadAllScenes(){for(var i=0;i<sceneEls.length;i++)loadScene(i)}
-if("requestIdleCallback" in window)requestIdleCallback(loadAllScenes,{timeout:2500});
-else setTimeout(loadAllScenes,1200);
+if(!PHONE){
+  if("requestIdleCallback" in window)requestIdleCallback(loadAllScenes,{timeout:2500});
+  else setTimeout(loadAllScenes,1200);
+}
 function readyFade(i){
   if(!sceneReady[i])return 0;
   if(reduced)return 1;
@@ -670,21 +724,26 @@ function readScroll(){
   loadScene(Math.ceil(targetStop));loadScene(Math.ceil(targetStop)+1);
 }
 var isScrolling=false,scrollIdleTimer=null;
-window.addEventListener("scroll",function(){
-  readScroll();isScrolling=true;
-  clearTimeout(scrollIdleTimer);
-  scrollIdleTimer=setTimeout(function(){isScrolling=false},140);
-},{passive:true});
-window.addEventListener("resize",readScroll);
-readScroll();currentStop=targetStop;
+if(!PHONE){
+  window.addEventListener("scroll",function(){
+    readScroll();isScrolling=true;
+    clearTimeout(scrollIdleTimer);
+    scrollIdleTimer=setTimeout(function(){isScrolling=false},140);
+  },{passive:true});
+  window.addEventListener("resize",readScroll);
+  readScroll();currentStop=targetStop;
+}
 function scrollToY(y){
   /* instant, so the page's smooth-scroll CSS cannot lag the camera */
   try{window.scrollTo({top:y,left:0,behavior:"instant"})}catch(e){window.scrollTo(0,y)}
 }
 var hashStop=/^#zone-([0-5])$/.exec(window.location.hash||"");
 if(hashStop){
-  var jumpToHash=function(){scrollToY(scrollForStop(+hashStop[1]));readScroll();currentStop=targetStop};
-  jumpToHash();requestAnimationFrame(jumpToHash);
+  if(PHONE){sceneEls[+hashStop[1]].scrollIntoView()}
+  else{
+    var jumpToHash=function(){scrollToY(scrollForStop(+hashStop[1]));readScroll();currentStop=targetStop};
+    jumpToHash();requestAnimationFrame(jumpToHash);
+  }
 }
 
 /* ---------- dots / panel / hotspots ---------- */
@@ -694,7 +753,7 @@ var dotBtns=STOPS.map(function(s,i){
   b.addEventListener("click",function(){goToStop(i)});
   dotsBox.appendChild(b);return b;
 });
-var hotBtns=HOTSPOTS.map(function(h){
+var hotBtns=PHONE?[]:HOTSPOTS.map(function(h){
   var b=document.createElement("button");b.type="button";b.className="hotspot";
   b.innerHTML="<i></i>"+h.label;
   b.style.left=h.ex+"%";b.style.top=h.ey+"%";
@@ -716,6 +775,44 @@ panel.addEventListener("click",function(e){
   var n=e.target.closest?e.target.closest("[data-next]"):null;
   if(n)goToStop(+n.getAttribute("data-next"));
 });
+/* phone: static caption card inside each zone section + IO fade/dots.
+   No scroll handler, no rAF, no pan/parallax — native scroll only. */
+if(PHONE){
+  PANELS.forEach(function(d,i){
+    if(!d)return;
+    var cap=document.createElement("div");cap.className="phone-cap";
+    cap.innerHTML='<p class="num">'+d.num+"</p><h2>"+d.title+'</h2><p class="copy">'+d.copy+"</p>"+
+      "<ul>"+d.points.map(function(p){return "<li>"+p+"</li>"}).join("")+"</ul>"+
+      '<div class="row"><a class="btn btn-gold" href="#trial">Try this zone free</a>'+
+      (i<STOPS.length-1
+        ?'<button class="btn btn-ghost" type="button" data-phone-next="'+(i+1)+'">Next zone ↓</button>'
+        :'<a class="btn btn-ghost" href="#plans">See memberships ↓</a>')+"</div>";
+    sceneEls[i].appendChild(cap);
+  });
+  scenesBox.addEventListener("click",function(e){
+    var n=e.target.closest?e.target.closest("[data-phone-next]"):null;
+    if(n)goToStop(+n.getAttribute("data-phone-next"));
+  });
+  if("IntersectionObserver" in window){
+    var sceneIO=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.intersectionRatio>0.15)en.target.classList.add("in");
+        if(en.intersectionRatio>0.55){
+          var idx=+en.target.getAttribute("data-scene");
+          dotBtns.forEach(function(b,i){b.classList.toggle("active",i===idx)});
+        }
+      });
+    },{threshold:[0.15,0.55]});
+    sceneEls.forEach(function(el){sceneIO.observe(el)});
+    new IntersectionObserver(function(en){
+      document.body.classList.toggle("tour-inview",en[0].isIntersecting);
+    }).observe(journey);
+  }else{
+    sceneEls.forEach(function(el){el.classList.add("in")});
+    document.body.classList.add("tour-inview");
+  }
+  dotBtns[0].classList.add("active");
+}
 function updateUI(){
   var near=Math.round(targetStop);
   if(near!==lastNear){
@@ -770,11 +867,18 @@ function cancelScrollAnim(){
   if(touring){touring=false;tourBtn.textContent="Take the tour ↓"}
 }
 function goToStop(i){
+  if(PHONE){
+    try{history.replaceState(null,"","#zone-"+i)}catch(e){}
+    var far=Math.abs(sceneEls[i].getBoundingClientRect().top)>window.innerHeight*1.4;
+    sceneEls[i].scrollIntoView({behavior:(reduced||far)?"auto":"smooth"});
+    return;
+  }
   resetViewTargets();loadScene(i-1);loadScene(i);loadScene(i+1);
   try{history.replaceState(null,"","#zone-"+i)}catch(e){}
   animateScrollTo(scrollForStop(i),reduced?0:1500);
 }
 tourBtn.addEventListener("click",function(){
+  if(PHONE){goToStop(1);return}
   if(touring){cancelScrollAnim();return}
   var end=scrollForStop(STOPS.length-1),remain=end-window.scrollY;
   if(remain<window.innerHeight*0.5){goToStop(0);return}
@@ -796,6 +900,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"),function(a
 /* ---------- look-around: drag pan + mouse parallax + zoom ---------- */
 var panX=0,panY=0,panXT=0,panYT=0,zoom=1,zoomT=1;
 function resetViewTargets(){panXT=0;panYT=0;zoomT=1}
+if(!PHONE){
 $("#zoomIn").addEventListener("click",function(){zoomT=clamp(zoomT*1.22,1,1.8)});
 $("#zoomOut").addEventListener("click",function(){zoomT=clamp(zoomT*0.82,1,1.8)});
 $("#viewReset").addEventListener("click",resetViewTargets);
@@ -824,6 +929,7 @@ window.addEventListener("pointermove",function(e){
 window.addEventListener("pointerup",function(){dragging=false},{passive:true});
 window.addEventListener("pointercancel",function(){dragging=false},{passive:true});
 scenesBox.addEventListener("click",function(e){if(dragMoved){e.preventDefault();dragMoved=false}},true);
+}
 
 /* ---------- render loop ---------- */
 var stageInView=true;
@@ -868,13 +974,13 @@ function render(){
     el.style.visibility="visible";
     el.style.opacity=o.toFixed(3);
     el.style.zIndex=t<0?2:1;
-    var img=el.children[0],fg=el.children[1];
+    var img=el.querySelector(".scene-img"),fg=el.querySelector(".fg");
     img.style.transform="scale("+scale.toFixed(4)+") translate3d("+((drift+panX).toFixed(1))+"px,"+panY.toFixed(1)+"px,0)";
     if(fg)fg.style.transform="scale("+(scale*1.22).toFixed(4)+") translate3d("+((drift*1.8+panX*1.9).toFixed(1))+"px,"+((panY*1.7+14).toFixed(1))+"px,0)";
   }
   updateUI();
 }
-requestAnimationFrame(render);
+if(!PHONE)requestAnimationFrame(render);
 })();
 </script>
 <script>
@@ -883,6 +989,9 @@ requestAnimationFrame(render);
 var $=function(s,c){return (c||document).querySelector(s)};
 var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var PHONE2=window.matchMedia("(max-width: 760px)").matches;
+function mSrc(img){return img.replace(".webp","-m.webp")+"?v=2"}
+function srcsetFor(img){return mSrc(img)+" 828w, "+img+"?v=2 1200w"}
 
 /* toast */
 var toastEl=$("#toast"),toastTimer=null;
@@ -891,7 +1000,9 @@ $$("[data-toast]").forEach(function(b){b.addEventListener("click",function(){toa
 
 /* header + burger */
 var header=$("#header");
-window.addEventListener("scroll",function(){header.classList.toggle("scrolled",window.scrollY>40)},{passive:true});
+if("IntersectionObserver" in window){
+  new IntersectionObserver(function(en){header.classList.toggle("scrolled",!en[0].isIntersecting)}).observe($("#topSentinel"));
+}
 var burger=$("#burger"),nav=$("#nav");
 burger.addEventListener("click",function(){
   var open=nav.classList.toggle("open");
@@ -961,7 +1072,7 @@ function renderPlans(){
     var price=billing==="monthly"?p.price:Math.round(p.price*3*0.85);
     var per=billing==="monthly"?"/ month":"/ quarter";
     return '<article class="plan-card tilt'+(p.tag==="Most popular"?" featured":"")+'">'+
-      '<div class="ph"><img src="'+p.img+'" alt="'+p.alt+'" loading="lazy" decoding="async" width="1200" height="800">'+(p.tag?'<span class="tag">'+p.tag+"</span>":"")+"</div>"+
+      '<div class="ph"><img src="'+p.img+'?v=2" srcset="'+srcsetFor(p.img)+'" sizes="(max-width:760px) 92vw, 400px" alt="'+p.alt+'" loading="lazy" decoding="async" width="1200" height="800">'+(p.tag?'<span class="tag">'+p.tag+"</span>":"")+"</div>"+
       '<div class="plan-body"><h3>'+p.name+'</h3><p class="for">'+p.for+'</p>'+
       '<div class="price"><b>₹'+price.toLocaleString("en-IN")+'</b><span>'+per+' · sample price</span></div>'+
       "<ul>"+p.feats.map(function(f){return "<li>"+f+"</li>"}).join("")+
@@ -1007,7 +1118,7 @@ var COACHES=[
  {img:"assets/coach-kettle.webp",alt:"Athletic performance coach swinging a kettlebell",role:"Athletic Performance",line:"Kettlebell skills, power work and return-to-sport training."}
 ];
 $("#coachGrid").innerHTML=COACHES.map(function(c){
-  return '<figure class="coach reveal"><img src="'+c.img+'" alt="'+c.alt+'" loading="lazy" decoding="async" width="800" height="1067"><figcaption><h4>'+c.role+'</h4><p>'+c.line+"</p></figcaption></figure>";
+  return '<figure class="coach reveal"><img src="'+c.img+'?v=2" srcset="'+srcsetFor(c.img)+'" sizes="(max-width:760px) 92vw, 300px" alt="'+c.alt+'" loading="lazy" decoding="async" width="800" height="1067"><figcaption><h4>'+c.role+'</h4><p>'+c.line+"</p></figcaption></figure>";
 }).join("");
 
 /* ---------- gallery + lightbox ---------- */
@@ -1021,13 +1132,13 @@ var GAL=[
  {img:"assets/gallery-turf.webp",cap:"Grit pit turf",cls:"",alt:"Sled and rig on the green turf track"}
 ];
 $("#galleryGrid").innerHTML=GAL.map(function(g,i){
-  return '<button type="button" class="'+g.cls+'" data-gal="'+i+'" aria-label="View photo: '+g.cap+'"><img src="'+g.img+'" alt="'+g.alt+'" loading="lazy" decoding="async" width="1200" height="800"></button>';
+  return '<button type="button" class="'+g.cls+'" data-gal="'+i+'" aria-label="View photo: '+g.cap+'"><img src="'+g.img+'?v=2" srcset="'+srcsetFor(g.img)+'" sizes="(max-width:760px) 92vw, 600px" alt="'+g.alt+'" loading="lazy" decoding="async" width="1200" height="800"></button>';
 }).join("");
 var lb=$("#lightbox"),lbImg=$("#lbImg"),lbCap=$("#lbCap"),lbIdx=0;
 var lbReturnFocus=null;
 function openLb(i){
   lbIdx=(i+GAL.length)%GAL.length;
-  lbImg.src=GAL[lbIdx].img;lbImg.alt=GAL[lbIdx].alt;
+  lbImg.src=PHONE2?mSrc(GAL[lbIdx].img):GAL[lbIdx].img+"?v=2";lbImg.alt=GAL[lbIdx].alt;
   lbCap.textContent=(lbIdx+1)+" / "+GAL.length+" — "+GAL[lbIdx].cap;
   if(!lb.classList.contains("open")){lbReturnFocus=document.activeElement;lb.classList.add("open");$("#lbClose").focus()}
 }
@@ -1165,6 +1276,35 @@ $("#trialForm").addEventListener("submit",function(e){
     box.classList.remove("show");$("#trialForm").style.display="";classNote="";
   });
 });
+
+/* phone anchors: content-visibility sections expand as they render, so a
+   far jump can land short. Re-land once, only if the user has not scrolled. */
+if(PHONE2){
+  var jumpTo=function(el){
+    el.scrollIntoView();
+    var userMoved=false;
+    var mark=function(){userMoved=true};
+    ["touchstart","wheel","keydown"].forEach(function(ev){window.addEventListener(ev,mark,{passive:true,once:true})});
+    setTimeout(function(){
+      ["touchstart","wheel","keydown"].forEach(function(ev){window.removeEventListener(ev,mark)});
+      if(!userMoved&&Math.abs(el.getBoundingClientRect().top)>130)el.scrollIntoView();
+    },160);
+  };
+  document.addEventListener("click",function(e){
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a||a.hasAttribute("data-goto"))return;
+    var id=a.getAttribute("href").slice(1);
+    var el=id&&document.getElementById(id);
+    if(!el)return;
+    e.preventDefault();
+    try{history.replaceState(null,"","#"+id)}catch(err){}
+    jumpTo(el);
+  });
+  if(window.location.hash.length>1){
+    var startEl=document.getElementById(window.location.hash.slice(1));
+    if(startEl)setTimeout(function(){jumpTo(startEl)},60);
+  }
+}
 
 /* ---------- reveal ---------- */
 var io=new IntersectionObserver(function(entries){
