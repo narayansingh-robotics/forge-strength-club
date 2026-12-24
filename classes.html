@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Classes & Coaches — FORGE Strength Club</title>
+<meta name="description" content="The FORGE class board for every day of the week, and the coaches who watch your form.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0a09; --bg2:#121110; --panel:rgba(20,18,16,.82); --line:rgba(232,220,196,.16);
+  --cream:#f2ead8; --muted:#b8ad97; --dim:#8a8071;
+  --gold:#c9a35c; --gold2:#e6c887; --gold-ink:#1a1408;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--cream);font-family:'Archivo',system-ui,sans-serif;font-weight:300;line-height:1.6;overflow-x:clip;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+a{color:inherit}
+::selection{background:var(--gold);color:var(--gold-ink)}
+h1,h2,h3,.anton{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.98}
+.kicker{font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+@media(max-width:640px){.wrap{width:calc(100% - 32px)}}
+
+/* ---------- header ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .35s,border-color .35s,backdrop-filter .35s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(11,10,9,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+.hbar{display:flex;align-items:center;gap:20px;padding:14px 0}
+.logo{text-decoration:none;line-height:.9;flex:none}
+.logo b{font-family:'Anton';font-weight:400;font-size:1.7rem;letter-spacing:.06em;display:block}
+.logo b i{color:var(--gold);font-style:normal}
+.logo span{font-size:.55rem;letter-spacing:.52em;text-transform:uppercase;color:var(--muted)}
+nav.main{display:flex;gap:26px;margin-inline:auto}
+nav.main a{text-decoration:none;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--cream);opacity:.85;padding:10px 2px}
+nav.main a:hover{opacity:1;color:var(--gold2)}
+.hactions{display:flex;align-items:center;gap:12px;margin-left:auto}
+nav.main + .hactions{margin-left:0}
+.login{background:none;border:0;color:var(--cream);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;padding:10px 4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;border-radius:999px;padding:13px 26px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;border:1px solid transparent;transition:transform .2s,background .2s,color .2s,border-color .2s;min-height:46px}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--gold-ink)}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--cream);border-color:rgba(242,234,216,.4)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:46px;height:46px;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger i{display:block;width:20px;height:2px;background:var(--cream)}
+@media(max-width:900px){
+  nav.main{display:none;position:absolute;top:100%;left:16px;right:16px;flex-direction:column;gap:0;background:rgba(14,13,11,.96);border:1px solid var(--line);border-radius:16px;padding:10px 18px;backdrop-filter:blur(16px)}
+  nav.main.open{display:flex}
+  nav.main a{padding:14px 2px;border-bottom:1px solid rgba(232,220,196,.08)}
+  nav.main a:last-child{border:0}
+  .burger{display:flex;flex:none}
+  .login{display:none}
+  .hbar{gap:10px}
+  .logo b{font-size:1.35rem}
+  .logo span{display:none}
+  .hactions{gap:8px}
+  .hactions .btn{padding:10px 15px;font-size:.64rem;letter-spacing:.14em;white-space:nowrap}
+}
+
+
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);background:transparent}
+.chip.on{background:var(--gold);color:var(--gold-ink);border-color:var(--gold);font-weight:700}
+button.chip:hover{border-color:var(--gold)}
+
+/* reveal */
+.reveal{opacity:.12;transform:translateY(36px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+.section{padding:110px 0}
+@media(max-width:640px){.section{padding:76px 0}}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:46px}
+.sec-head h2{font-size:clamp(2.3rem,6vw,4.2rem);margin-top:12px}
+.sec-head p{color:var(--muted);max-width:440px}
+
+/* ---------- classes ---------- */
+.daytabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.class-list{display:grid;gap:12px}
+.class-row{display:grid;grid-template-columns:130px 1fr auto auto;gap:18px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px 22px;transition:border-color .25s,transform .25s}
+.class-row:hover{border-color:rgba(201,163,92,.55);transform:translateX(4px)}
+.class-row time{font-family:'Anton';font-size:1.15rem;color:var(--gold2);letter-spacing:.04em}
+.class-row h4{font-size:1.02rem;font-weight:600}
+.class-row small{color:var(--dim);display:block;font-size:.82rem}
+.intensity{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--muted);white-space:nowrap}
+.book-mini{background:transparent;border:1px solid rgba(201,163,92,.6);color:var(--gold2);border-radius:999px;padding:10px 18px;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;white-space:nowrap}
+.book-mini:hover{background:var(--gold);color:var(--gold-ink)}
+@media(max-width:700px){
+  .class-row{grid-template-columns:86px 1fr;gap:8px 14px;padding:16px}
+  .class-row .intensity{display:none}
+  .class-row .book-mini{grid-column:2;justify-self:start}
+}
+
+/* ---------- coaches / facilities ---------- */
+.coach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:1000px){.coach-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.coach-grid{grid-template-columns:1fr}}
+.coach{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;border:1px solid var(--line)}
+.coach img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.coach:hover img{transform:scale(1.07)}
+.coach figcaption{position:absolute;inset:auto 0 0 0;padding:52px 20px 18px;background:linear-gradient(0deg,rgba(8,7,6,.94),transparent)}
+.coach h4{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:1.25rem;letter-spacing:.03em}
+.coach p{color:var(--muted);font-size:.84rem}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);background:#080707;padding:70px 0 40px}
+.foot-big{font-family:'Anton';font-size:clamp(3.6rem,13vw,11rem);line-height:.95;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(242,234,216,.3);text-align:center}
+.foot-big em{font-style:normal;color:var(--gold);-webkit-text-stroke:0}
+.studio-cta{max-width:760px;margin:44px auto 0;text-align:center;background:var(--bg2);border:1px solid rgba(201,163,92,.45);border-radius:20px;padding:38px 30px}
+.studio-cta h3{font-size:clamp(1.7rem,4.5vw,2.5rem);margin-bottom:12px}
+.studio-cta p{color:var(--muted);margin-bottom:24px}
+.foot-meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:24px;border-top:1px solid rgba(232,220,196,.08);color:var(--dim);font-size:.8rem}
+.foot-meta a{color:var(--muted)}
+
+.toast{position:fixed;z-index:95;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);opacity:0;visibility:hidden;pointer-events:none;background:var(--gold);color:var(--gold-ink);font-weight:700;font-size:.86rem;border-radius:999px;padding:14px 26px;transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .3s,visibility .3s;box-shadow:0 18px 40px rgba(0,0,0,.5);max-width:calc(100% - 32px);text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+@media(max-width:760px){
+  .scrollcue{display:none}.dots{right:2px}
+  /* phone perf: no backdrop blur, lighter shadows, no grain/sweep layers */
+  header.scrolled,nav.main,.glass,.scene-tag,.hotspot,form.trial,.confirm,.view-controls button{backdrop-filter:none;-webkit-backdrop-filter:none}
+  header.scrolled{background:rgba(11,10,9,.94)}
+  .glass{background:rgba(18,16,13,.96);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+  form.trial{background:rgba(15,13,11,.97);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+  .confirm{background:rgba(15,13,11,.97)}
+  .plan-card{box-shadow:0 16px 36px rgba(0,0,0,.45);will-change:auto}
+  .scene .fg{opacity:.32}
+  .grain,.sweep{display:none}
+  .plans-bg img{animation:none}
+  .entry-copy h1{text-shadow:0 8px 26px rgba(0,0,0,.7)}
+  /* tidy hero controls */
+  .dots button{width:32px;height:32px}
+  .view-controls button{width:40px;height:40px}
+  .stage-bottom{padding:12px 14px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .scene-tag{max-width:calc(100% - 84px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* toast sits up top on phones so it never covers the booking CTA */
+  .toast{top:calc(84px + env(safe-area-inset-top,0px));bottom:auto;transform:translate(-50%,-90px)}
+  .toast.show{transform:translate(-50%,0)}
+}
+
+
+/* multi-page nav + page links */
+nav.main a.active{color:var(--gold2);opacity:1;box-shadow:inset 0 -2px 0 var(--gold)}
+.hactions .btn.active{outline:2px solid var(--cream);outline-offset:2px}
+.page-top{padding-top:158px!important}
+@media(max-width:640px){.page-top{padding-top:118px!important}}
+.explore{padding:84px 0 96px}
+@media(max-width:640px){.explore{padding:60px 0 72px}}
+.page-links{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px}
+@media(max-width:900px){.page-links{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.page-links{grid-template-columns:1fr}}
+.page-link{display:block;text-decoration:none;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:26px 24px;transition:border-color .25s,transform .25s}
+.page-link:hover{border-color:rgba(201,163,92,.65);transform:translateY(-4px)}
+.page-link .num{font-size:.64rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;font-weight:600}
+.page-link h3{font-size:1.65rem;margin:10px 0 8px}
+.page-link p{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+.page-link .go{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--gold2)}
+.foot-nav{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;margin-top:40px}
+.foot-nav a{text-decoration:none;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);padding:8px 2px}
+.foot-nav a:hover,.foot-nav a.active{color:var(--gold2)}
+.cta-band{text-align:center;padding:20px 0 10px}
+.cta-band h2{font-size:clamp(2.2rem,6vw,3.8rem);margin:12px 0 22px}
+</style>
+</head>
+<body id="top">
+<div id="topSentinel" aria-hidden="true"></div>
+<header id="header">
+  <div class="wrap hbar">
+    <a class="logo" href="index.html" aria-label="FORGE home"><b>FORGE<i>.</i></b><span>Strength Club</span></a>
+    <nav class="main" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="membership.html">Membership</a><a href="classes.html" class="active" aria-current="page">Classes</a><a href="gallery.html">Gallery</a></nav>
+    <div class="hactions">
+      <button class="login" type="button" data-toast="Member login is a demo button — on a real site it opens the member app.">Login</button>
+      <a class="btn btn-gold" href="book.html">Free Trial</a>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<section class="section page-top" id="classes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="kicker">Classes</p><h2 id="classDayHead">Today on<br>the board.</h2></div>
+      <p>Pick a day. Every class is coach-led, capped for space, and your first one is free with the trial.</p>
+    </div>
+    <div class="daytabs reveal" id="dayTabs" role="tablist" aria-label="Day of week"></div>
+    <div class="class-list" id="classList"></div>
+  </div>
+</section>
+<section class="section" id="coaches" style="padding-top:30px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="kicker">Coaches &amp; corners</p><h2>People who<br>watch your form.</h2></div>
+      <p>Real coach photos and names slot in here. Every member gets a form check in week one — that is the promise this page sells.</p>
+    </div>
+    <div class="coach-grid" id="coachGrid"></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap cta-band reveal">
+    <p class="kicker">Not sure yet?</p>
+    <h2>Try the floor first.<br>It's free.</h2>
+    <a class="btn btn-gold" href="book.html">Book my free trial →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-big">FORGE<em>.</em></div>
+    <p style="text-align:center;color:var(--muted);letter-spacing:.4em;text-transform:uppercase;font-size:.68rem;margin-top:14px">Strength Club · Train beyond limits</p>
+    <div class="studio-cta reveal">
+      <p class="kicker" style="margin-bottom:14px">Horizon Web Studio</p>
+      <h3>Want a website like this for your gym?</h3>
+      <p>This is a sample concept — your gym's name, photos, plans and WhatsApp number drop straight in. Cinematic scroll tour, class board, memberships and free-trial booking included.</p>
+      <a class="btn btn-gold" href="https://horizonmarketinsights.com" target="_blank" rel="noopener">See packages &amp; samples →</a>
+    </div>
+    <nav class="foot-nav" aria-label="Footer"><a href="index.html">Home</a><a href="membership.html">Membership</a><a href="classes.html" class="active">Classes</a><a href="gallery.html">Gallery</a><a href="book.html">Book Free Trial</a></nav>
+    <div class="foot-meta">
+      <span>FORGE is a fictional gym. Sample website concept by <a href="https://horizonmarketinsights.com" target="_blank" rel="noopener">Horizon Web Studio</a> — not a real gym's official site.</span>
+      <span>Prices, classes &amp; coaches shown are demo content.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var PHONE2=window.matchMedia("(max-width: 760px)").matches;
+function mSrc(img){return img.replace(".webp","-m.webp")+"?v=4"}
+function srcsetFor(img){return mSrc(img)+" 828w, "+img+"?v=4 1200w"}
+
+/* toast */
+var toastEl=$("#toast"),toastTimer=null;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show")},3400)}
+$$("[data-toast]").forEach(function(b){b.addEventListener("click",function(){toast(b.getAttribute("data-toast"))})});
+
+/* header + burger */
+var header=$("#header");
+if("IntersectionObserver" in window){
+  new IntersectionObserver(function(en){header.classList.toggle("scrolled",!en[0].isIntersecting)}).observe($("#topSentinel"));
+}
+var burger=$("#burger"),nav=$("#nav");
+burger.addEventListener("click",function(){
+  var open=nav.classList.toggle("open");
+  burger.setAttribute("aria-expanded",open?"true":"false");
+});
+$$("a",nav).forEach(function(a){a.addEventListener("click",function(){nav.classList.remove("open")})});
+
+/* ---------- classes ---------- */
+var CLASSES={
+ Mon:[["6:00 AM","Iron Strength — Squat Focus","Coach-led barbell club","High"],["7:30 AM","Sunrise Engine","Zone-2 cardio + core","Low"],["6:00 PM","Grit WOD","Sleds, ropes, boxes","High"],["7:30 PM","Mobility Reset","Hips, spine, shoulders","Low"]],
+ Tue:[["6:00 AM","Bench & Press Club","Upper-body strength","Medium"],["7:30 AM","Kettlebell Skills","Swing, clean, press","Medium"],["6:00 PM","Fat-Loss Circuit","Full-body stations","High"],["7:30 PM","Yoga for Lifters","Deep stretch flow","Low"]],
+ Wed:[["6:00 AM","Deadlift Wednesday","Hinge heavy, technique first","High"],["7:30 AM","Engine Intervals","Row / bike repeats","High"],["6:00 PM","Iron Strength — Pull","Rows, pull-ups, carries","Medium"],["7:30 PM","Core & Carry","Anti-rotation strength","Medium"]],
+ Thu:[["6:00 AM","Olympic Lifting Basics","Snatch & clean drills","Medium"],["7:30 AM","Sunrise Engine","Zone-2 cardio + core","Low"],["6:00 PM","Grit WOD — Team","Partner workout","High"],["7:30 PM","Mobility Reset","Hips, spine, shoulders","Low"]],
+ Fri:[["6:00 AM","Full-Body Iron","Squat, press, row","High"],["7:30 AM","Kettlebell Complex","Strength endurance","Medium"],["6:00 PM","Friday Finisher","20-minute burner","High"],["7:30 PM","Yoga for Lifters","Deep stretch flow","Low"]],
+ Sat:[["8:00 AM","Weekend Warrior WOD","Long team workout","High"],["10:00 AM","Beginner Foundations","Learn the big lifts","Low"],["5:00 PM","Open Mat Mobility","Coach on the floor","Low"]],
+ Sun:[["9:00 AM","Slow Strength","Technique & tempo work","Medium"],["10:30 AM","Yoga & Breathwork","Recovery session","Low"],["5:00 PM","Open Floor","Train your own plan","All levels"]]
+};
+var dayTabs=$("#dayTabs"),classList=$("#classList");
+var todayIdx=(new Date().getDay()+6)%7;
+Object.keys(CLASSES).forEach(function(day,i){
+  var b=document.createElement("button");b.type="button";b.className="chip"+(i===todayIdx?" on":"");
+  b.textContent=day+(i===todayIdx?" · today":"");b.setAttribute("role","tab");b.setAttribute("aria-selected",i===todayIdx?"true":"false");
+  b.addEventListener("click",function(){
+    $$(".chip",dayTabs).forEach(function(c){c.classList.remove("on");c.setAttribute("aria-selected","false")});b.classList.add("on");b.setAttribute("aria-selected","true");renderClasses(day);
+  });
+  dayTabs.appendChild(b);
+});
+var DAYFULL={Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday",Sat:"Saturday",Sun:"Sunday"};
+function renderClasses(day){
+  var isToday=Object.keys(CLASSES).indexOf(day)===todayIdx;
+  $("#classDayHead").innerHTML=(isToday?"Today":DAYFULL[day])+" on<br>the board.";
+  classList.innerHTML=CLASSES[day].map(function(c){
+    return '<div class="class-row"><time>'+c[0]+'</time><div><h4>'+c[1]+'</h4><small>'+c[2]+'</small></div>'+
+      '<span class="intensity">'+c[3]+' intensity</span>'+
+      '<button type="button" class="book-mini" data-class="'+c[1]+' ('+day+' '+c[0]+')">Book free</button></div>';
+  }).join("");
+  $$(".book-mini",classList).forEach(function(b){
+    b.addEventListener("click",function(){
+      window.location.href="book.html?class="+encodeURIComponent(b.getAttribute("data-class"));
+    });
+  });
+}
+renderClasses(Object.keys(CLASSES)[todayIdx]);
+
+/* ---------- coaches ---------- */
+var COACHES=[
+ {img:"assets/coach-deadlift.webp",alt:"Head strength coach setting up a heavy deadlift",role:"Head Coach — Strength",line:"Barbell programming, powerlifting prep, technique obsessive."},
+ {img:"assets/coach-ropes.webp",alt:"Conditioning coach driving battle ropes",role:"Conditioning Coach",line:"WODs, fat-loss circuits and engine building that sticks."},
+ {img:"assets/coach-portrait.webp",alt:"Personal training lead in the gym",role:"Personal Training Lead",line:"1-on-1 plans, nutrition and monthly progress reviews."},
+ {img:"assets/coach-kettle.webp",alt:"Athletic performance coach swinging a kettlebell",role:"Athletic Performance",line:"Kettlebell skills, power work and return-to-sport training."}
+];
+$("#coachGrid").innerHTML=COACHES.map(function(c){
+  return '<figure class="coach reveal"><img src="'+c.img+'?v=4" srcset="'+srcsetFor(c.img)+'" sizes="(max-width:760px) 92vw, 300px" alt="'+c.alt+'" loading="lazy" decoding="async" width="800" height="1067"><figcaption><h4>'+c.role+'</h4><p>'+c.line+"</p></figcaption></figure>";
+}).join("");
+
+/* ---------- reveal ---------- */
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}});
+},{threshold:.14});
+$$(".reveal").forEach(function(el){io.observe(el)});
+
+})();
+</script>
+</body>
+</html>

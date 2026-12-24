@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Book a Free Trial — FORGE Strength Club</title>
+<meta name="description" content="Book your free first session at FORGE and get answers to the questions every beginner asks.">
+<link rel="preload" as="image" href="assets/coach-ropes-m.webp?v=4" media="(max-width:760px)" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0a09; --bg2:#121110; --panel:rgba(20,18,16,.82); --line:rgba(232,220,196,.16);
+  --cream:#f2ead8; --muted:#b8ad97; --dim:#8a8071;
+  --gold:#c9a35c; --gold2:#e6c887; --gold-ink:#1a1408;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--cream);font-family:'Archivo',system-ui,sans-serif;font-weight:300;line-height:1.6;overflow-x:clip;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+a{color:inherit}
+::selection{background:var(--gold);color:var(--gold-ink)}
+h1,h2,h3,.anton{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.98}
+.kicker{font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+@media(max-width:640px){.wrap{width:calc(100% - 32px)}}
+
+/* ---------- header ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .35s,border-color .35s,backdrop-filter .35s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(11,10,9,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+.hbar{display:flex;align-items:center;gap:20px;padding:14px 0}
+.logo{text-decoration:none;line-height:.9;flex:none}
+.logo b{font-family:'Anton';font-weight:400;font-size:1.7rem;letter-spacing:.06em;display:block}
+.logo b i{color:var(--gold);font-style:normal}
+.logo span{font-size:.55rem;letter-spacing:.52em;text-transform:uppercase;color:var(--muted)}
+nav.main{display:flex;gap:26px;margin-inline:auto}
+nav.main a{text-decoration:none;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--cream);opacity:.85;padding:10px 2px}
+nav.main a:hover{opacity:1;color:var(--gold2)}
+.hactions{display:flex;align-items:center;gap:12px;margin-left:auto}
+nav.main + .hactions{margin-left:0}
+.login{background:none;border:0;color:var(--cream);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;padding:10px 4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;border-radius:999px;padding:13px 26px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;border:1px solid transparent;transition:transform .2s,background .2s,color .2s,border-color .2s;min-height:46px}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--gold-ink)}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--cream);border-color:rgba(242,234,216,.4)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:46px;height:46px;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger i{display:block;width:20px;height:2px;background:var(--cream)}
+@media(max-width:900px){
+  nav.main{display:none;position:absolute;top:100%;left:16px;right:16px;flex-direction:column;gap:0;background:rgba(14,13,11,.96);border:1px solid var(--line);border-radius:16px;padding:10px 18px;backdrop-filter:blur(16px)}
+  nav.main.open{display:flex}
+  nav.main a{padding:14px 2px;border-bottom:1px solid rgba(232,220,196,.08)}
+  nav.main a:last-child{border:0}
+  .burger{display:flex;flex:none}
+  .login{display:none}
+  .hbar{gap:10px}
+  .logo b{font-size:1.35rem}
+  .logo span{display:none}
+  .hactions{gap:8px}
+  .hactions .btn{padding:10px 15px;font-size:.64rem;letter-spacing:.14em;white-space:nowrap}
+}
+
+
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);background:transparent}
+.chip.on{background:var(--gold);color:var(--gold-ink);border-color:var(--gold);font-weight:700}
+button.chip:hover{border-color:var(--gold)}
+
+/* reveal */
+.reveal{opacity:.12;transform:translateY(36px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+.section{padding:110px 0}
+@media(max-width:640px){.section{padding:76px 0}}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:46px}
+.sec-head h2{font-size:clamp(2.3rem,6vw,4.2rem);margin-top:12px}
+.sec-head p{color:var(--muted);max-width:440px}
+
+/* ---------- faq ---------- */
+.faq{display:grid;gap:12px;max-width:860px}
+.faq details{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:0 24px}
+.faq summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:600;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:'Anton';color:var(--gold);font-size:1.4rem}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--muted);padding:0 0 22px;font-size:.94rem;max-width:680px}
+
+/* ---------- booking ---------- */
+.book-sec{position:relative;overflow:hidden}
+.book-bg{position:absolute;inset:0}
+.book-bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.book-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,10,9,.9) 20%,rgba(11,10,9,.55)),linear-gradient(0deg,var(--bg),transparent 30%,transparent 78%,var(--bg))}
+.book-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media(max-width:900px){.book-grid{grid-template-columns:1fr}}
+.book-copy h2{font-size:clamp(2.6rem,7vw,5rem);margin:14px 0}
+.book-copy h2 em{font-style:normal;color:var(--gold)}
+.book-copy p{color:#d8cdb2;max-width:460px}
+.book-copy ul{list-style:none;margin-top:26px;display:grid;gap:12px}
+.book-copy li{display:flex;gap:12px;color:var(--cream);font-size:.94rem}
+.book-copy li::before{content:"";width:7px;height:7px;background:var(--gold);transform:rotate(45deg);flex:none;margin-top:9px}
+form.trial{background:rgba(15,13,11,.86);border:1px solid var(--line);border-radius:22px;padding:34px;backdrop-filter:blur(18px);box-shadow:0 40px 90px rgba(0,0,0,.55)}
+@media(max-width:640px){form.trial{padding:26px 20px}}
+form.trial h3{font-size:1.8rem;margin-bottom:6px}
+form.trial .sub{color:var(--muted);font-size:.88rem;margin-bottom:22px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:600}
+.field input,.field select{width:100%;background:rgba(242,234,216,.06);border:1px solid var(--line);border-radius:12px;color:var(--cream);padding:14px 16px;font-size:1rem;font-family:inherit;min-height:52px;color-scheme:dark}
+.field input:focus,.field select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.field .err{display:none;color:#ff9d8a;font-size:.8rem;margin-top:6px}
+.field.bad input{border-color:#c2543e}
+.field.bad .err{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+.slot-chips{display:flex;flex-wrap:wrap;gap:9px}
+form.trial .btn{width:100%;margin-top:8px}
+.fine{color:var(--dim);font-size:.76rem;text-align:center;margin-top:14px}
+.confirm{display:none;background:rgba(15,13,11,.9);border:1px solid rgba(201,163,92,.6);border-radius:22px;padding:34px;backdrop-filter:blur(18px)}
+.confirm.show{display:block;animation:pop .5s cubic-bezier(.16,1,.3,1)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.confirm .tick{width:58px;height:58px;border-radius:50%;background:var(--gold);color:var(--gold-ink);display:grid;place-items:center;font-size:1.6rem;font-weight:800;margin-bottom:18px}
+.confirm h3{font-size:2rem;margin-bottom:8px}
+.confirm p{color:var(--muted);font-size:.93rem}
+.confirm .ref{font-family:'Anton';letter-spacing:.14em;color:var(--gold2);font-size:1.15rem;margin:16px 0}
+.wa{background:#0e1a12;border:1px solid rgba(120,200,140,.3);border-radius:16px;padding:18px;margin:20px 0}
+.wa .wa-head{font-size:.64rem;letter-spacing:.26em;text-transform:uppercase;color:#8fd6a4;margin-bottom:10px;font-weight:700}
+.wa .bubble{background:#1d2b20;border-radius:4px 14px 14px 14px;padding:14px 16px;font-size:.9rem;color:#e6f2e8;white-space:pre-line}
+.confirm .row{display:flex;gap:12px;flex-wrap:wrap}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);background:#080707;padding:70px 0 40px}
+.foot-big{font-family:'Anton';font-size:clamp(3.6rem,13vw,11rem);line-height:.95;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(242,234,216,.3);text-align:center}
+.foot-big em{font-style:normal;color:var(--gold);-webkit-text-stroke:0}
+.studio-cta{max-width:760px;margin:44px auto 0;text-align:center;background:var(--bg2);border:1px solid rgba(201,163,92,.45);border-radius:20px;padding:38px 30px}
+.studio-cta h3{font-size:clamp(1.7rem,4.5vw,2.5rem);margin-bottom:12px}
+.studio-cta p{color:var(--muted);margin-bottom:24px}
+.foot-meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:24px;border-top:1px solid rgba(232,220,196,.08);color:var(--dim);font-size:.8rem}
+.foot-meta a{color:var(--muted)}
+
+.toast{position:fixed;z-index:95;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);opacity:0;visibility:hidden;pointer-events:none;background:var(--gold);color:var(--gold-ink);font-weight:700;font-size:.86rem;border-radius:999px;padding:14px 26px;transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .3s,visibility .3s;box-shadow:0 18px 40px rgba(0,0,0,.5);max-width:calc(100% - 32px);text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+@media(max-width:760px){
+  .scrollcue{display:none}.dots{right:2px}
+  /* phone perf: no backdrop blur, lighter shadows, no grain/sweep layers */
+  header.scrolled,nav.main,.glass,.scene-tag,.hotspot,form.trial,.confirm,.view-controls button{backdrop-filter:none;-webkit-backdrop-filter:none}
+  header.scrolled{background:rgba(11,10,9,.94)}
+  .glass{background:rgba(18,16,13,.96);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+  form.trial{background:rgba(15,13,11,.97);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+  .confirm{background:rgba(15,13,11,.97)}
+  .plan-card{box-shadow:0 16px 36px rgba(0,0,0,.45);will-change:auto}
+  .scene .fg{opacity:.32}
+  .grain,.sweep{display:none}
+  .plans-bg img{animation:none}
+  .entry-copy h1{text-shadow:0 8px 26px rgba(0,0,0,.7)}
+  /* tidy hero controls */
+  .dots button{width:32px;height:32px}
+  .view-controls button{width:40px;height:40px}
+  .stage-bottom{padding:12px 14px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .scene-tag{max-width:calc(100% - 84px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* toast sits up top on phones so it never covers the booking CTA */
+  .toast{top:calc(84px + env(safe-area-inset-top,0px));bottom:auto;transform:translate(-50%,-90px)}
+  .toast.show{transform:translate(-50%,0)}
+}
+
+
+/* multi-page nav + page links */
+nav.main a.active{color:var(--gold2);opacity:1;box-shadow:inset 0 -2px 0 var(--gold)}
+.hactions .btn.active{outline:2px solid var(--cream);outline-offset:2px}
+.page-top{padding-top:158px!important}
+@media(max-width:640px){.page-top{padding-top:118px!important}}
+.explore{padding:84px 0 96px}
+@media(max-width:640px){.explore{padding:60px 0 72px}}
+.page-links{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px}
+@media(max-width:900px){.page-links{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.page-links{grid-template-columns:1fr}}
+.page-link{display:block;text-decoration:none;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:26px 24px;transition:border-color .25s,transform .25s}
+.page-link:hover{border-color:rgba(201,163,92,.65);transform:translateY(-4px)}
+.page-link .num{font-size:.64rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;font-weight:600}
+.page-link h3{font-size:1.65rem;margin:10px 0 8px}
+.page-link p{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+.page-link .go{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--gold2)}
+.foot-nav{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;margin-top:40px}
+.foot-nav a{text-decoration:none;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);padding:8px 2px}
+.foot-nav a:hover,.foot-nav a.active{color:var(--gold2)}
+.cta-band{text-align:center;padding:20px 0 10px}
+.cta-band h2{font-size:clamp(2.2rem,6vw,3.8rem);margin:12px 0 22px}
+</style>
+</head>
+<body id="top">
+<div id="topSentinel" aria-hidden="true"></div>
+<header id="header">
+  <div class="wrap hbar">
+    <a class="logo" href="index.html" aria-label="FORGE home"><b>FORGE<i>.</i></b><span>Strength Club</span></a>
+    <nav class="main" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="membership.html">Membership</a><a href="classes.html">Classes</a><a href="gallery.html">Gallery</a></nav>
+    <div class="hactions">
+      <button class="login" type="button" data-toast="Member login is a demo button — on a real site it opens the member app.">Login</button>
+      <a class="btn btn-gold active" aria-current="page" href="book.html">Free Trial</a>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<section class="section book-sec page-top" id="trial">
+  <div class="book-bg"><img src="assets/coach-ropes.webp?v=4" srcset="assets/coach-ropes-m.webp?v=4 828w, assets/coach-ropes.webp?v=4 1200w" sizes="100vw" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1200" height="896"></div>
+  <div class="wrap book-grid">
+    <div class="book-copy reveal">
+      <p class="kicker">Free trial</p>
+      <h2>Your first<br>session is<br><em>on us.</em></h2>
+      <p>One full workout, one coach, zero sales pitch. Pick a slot — the confirmation lands on WhatsApp, the way members actually reply.</p>
+      <ul>
+        <li>Full floor access for the session</li>
+        <li>Coach-led form check included</li>
+        <li>Bring workout shoes and a towel — we handle the rest</li>
+      </ul>
+    </div>
+    <div>
+      <form class="trial reveal" id="trialForm" novalidate>
+        <h3>Book my free trial</h3>
+        <p class="sub">Takes 30 seconds. This demo sends nothing — it shows exactly what the member sees.</p>
+        <div class="field" id="fName"><label for="inName">Your name</label><input id="inName" type="text" autocomplete="name" placeholder="e.g. Aarav Sharma"><span class="err">Please tell us your name.</span></div>
+        <div class="field" id="fMobile"><label for="inMobile">Mobile (WhatsApp)</label><input id="inMobile" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" maxlength="15"><span class="err">Enter a valid 10-digit mobile number.</span></div>
+        <div class="two">
+          <div class="field"><label for="inGoal">Main goal</label>
+            <select id="inGoal"><option>Build muscle</option><option>Lose fat</option><option>Get stronger</option><option>General fitness</option><option>Sports performance</option><option>Big transformation</option></select></div>
+          <div class="field"><label for="inPlan">Plan I'm eyeing</label>
+            <select id="inPlan"><option>Just the free trial</option><option>CORE</option><option>PRO</option><option>ELITE</option></select></div>
+        </div>
+        <div class="field" id="fDate"><label for="inDate">Preferred date</label><input id="inDate" type="date"><span class="err">Pick a date from today onwards.</span></div>
+        <div class="field" id="fSlot"><label>Preferred time</label>
+          <div class="slot-chips" id="slotChips"></div><span class="err">Choose a time slot.</span></div>
+        <button class="btn btn-gold" type="submit">Confirm my free trial →</button>
+        <p class="fine">Demo form — no details leave this page.</p>
+      </form>
+      <div class="confirm" id="confirmBox" role="status"></div>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><p class="kicker">Questions</p><h2>Before you ask.</h2></div></div>
+    <div class="faq reveal" id="faq"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-big">FORGE<em>.</em></div>
+    <p style="text-align:center;color:var(--muted);letter-spacing:.4em;text-transform:uppercase;font-size:.68rem;margin-top:14px">Strength Club · Train beyond limits</p>
+    <div class="studio-cta reveal">
+      <p class="kicker" style="margin-bottom:14px">Horizon Web Studio</p>
+      <h3>Want a website like this for your gym?</h3>
+      <p>This is a sample concept — your gym's name, photos, plans and WhatsApp number drop straight in. Cinematic scroll tour, class board, memberships and free-trial booking included.</p>
+      <a class="btn btn-gold" href="https://horizonmarketinsights.com" target="_blank" rel="noopener">See packages &amp; samples →</a>
+    </div>
+    <nav class="foot-nav" aria-label="Footer"><a href="index.html">Home</a><a href="membership.html">Membership</a><a href="classes.html">Classes</a><a href="gallery.html">Gallery</a><a href="book.html" class="active">Book Free Trial</a></nav>
+    <div class="foot-meta">
+      <span>FORGE is a fictional gym. Sample website concept by <a href="https://horizonmarketinsights.com" target="_blank" rel="noopener">Horizon Web Studio</a> — not a real gym's official site.</span>
+      <span>Prices, classes &amp; coaches shown are demo content.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var PHONE2=window.matchMedia("(max-width: 760px)").matches;
+function mSrc(img){return img.replace(".webp","-m.webp")+"?v=4"}
+function srcsetFor(img){return mSrc(img)+" 828w, "+img+"?v=4 1200w"}
+
+/* toast */
+var toastEl=$("#toast"),toastTimer=null;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show")},3400)}
+$$("[data-toast]").forEach(function(b){b.addEventListener("click",function(){toast(b.getAttribute("data-toast"))})});
+
+/* header + burger */
+var header=$("#header");
+if("IntersectionObserver" in window){
+  new IntersectionObserver(function(en){header.classList.toggle("scrolled",!en[0].isIntersecting)}).observe($("#topSentinel"));
+}
+var burger=$("#burger"),nav=$("#nav");
+burger.addEventListener("click",function(){
+  var open=nav.classList.toggle("open");
+  burger.setAttribute("aria-expanded",open?"true":"false");
+});
+$$("a",nav).forEach(function(a){a.addEventListener("click",function(){nav.classList.remove("open")})});
+
+/* ---------- FAQ ---------- */
+var FAQ=[
+ ["Is the first session really free?","Yes — one full coached workout with floor access, no card details, no obligation. On this demo the booking form sends nothing; on a live site it pings the gym's WhatsApp instantly."],
+ ["I'm a complete beginner. Where do I start?","Book the free trial and pick 'General fitness'. Your coach checks your movement, teaches the big lifts safely, and suggests a weekly rhythm. Saturday's Beginner Foundations class is made for you."],
+ ["Can I pause my membership?","On this concept, CORE includes 15 freeze days a year and higher plans include more. A real gym sets its own pause policy — the page layout stays the same."],
+ ["What should I bring to the trial?","Workout shoes, a towel and a water bottle. Lockers and showers are included; arrive 10 minutes early for the walkthrough."],
+ ["Do you offer personal training and diet plans?","Yes — ELITE includes 8 PT sessions a month with a custom diet updated weekly. PRO includes a nutrition starter plan and monthly progress checks."]
+];
+$("#faq").innerHTML=FAQ.map(function(f){
+  return "<details><summary>"+f[0]+"</summary><p>"+f[1]+"</p></details>";
+}).join("");
+
+/* ---------- booking ---------- */
+var SLOTS=["6:00 AM","7:30 AM","9:00 AM","5:00 PM","6:30 PM","8:00 PM"];
+var chosenSlot="",classNote="";
+var slotChips=$("#slotChips");
+SLOTS.forEach(function(s){
+  var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=s;b.setAttribute("aria-pressed","false");
+  b.addEventListener("click",function(){
+    chosenSlot=s;
+    $$(".chip",slotChips).forEach(function(c){c.classList.toggle("on",c===b);c.setAttribute("aria-pressed",c===b?"true":"false")});
+    $("#fSlot").classList.remove("bad");
+  });
+  slotChips.appendChild(b);
+});
+var dateIn=$("#inDate");
+var today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
+dateIn.min=today.toISOString().slice(0,10);dateIn.value=dateIn.min;
+
+function preselect(opts){
+  if(opts.plan)$("#inPlan").value=opts.plan;
+  if(opts.goal){
+    var map={"Build muscle":"Build muscle","Lose fat":"Lose fat","Get stronger":"Get stronger","General fitness":"General fitness","Big transformation":"Big transformation"};
+    if(map[opts.goal])$("#inGoal").value=map[opts.goal];
+  }
+  if(opts.note)classNote=opts.note;
+}
+/* preselection carried over from Membership / Classes / goal matcher */
+(function(){
+  try{
+    var q=new URLSearchParams(window.location.search);
+    preselect({plan:q.get("plan")||undefined,goal:q.get("goal")||undefined,note:q.get("class")||undefined});
+    if(q.get("class"))toast("Class noted: "+q.get("class")+" — finish the 30-second form.");
+    else if(q.get("plan"))toast(q.get("plan")+" selected — your first session is still free.");
+  }catch(e){}
+})();
+function markBad(id,bad){$(id).classList.toggle("bad",bad);return !bad}
+$("#trialForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("#inName").value.trim();
+  var mobile=$("#inMobile").value.replace(/\D/g,"").replace(/^91(?=\d{10}$)/,"");
+  var ok=true;
+  ok=markBad("#fName",name.length<2)&&ok;
+  ok=markBad("#fMobile",!/^[6-9]\d{9}$/.test(mobile))&&ok;
+  ok=markBad("#fDate",!dateIn.value||dateIn.value<dateIn.min)&&ok;
+  ok=markBad("#fSlot",!chosenSlot)&&ok;
+  if(!ok){toast("Almost there — fix the highlighted fields.");return}
+  var goal=$("#inGoal").value,plan=$("#inPlan").value;
+  var dateNice=new Date(dateIn.value+"T00:00:00").toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"});
+  var ref="FORGE-"+Math.random().toString(36).slice(2,7).toUpperCase();
+  var lines=["Hi FORGE! I'm "+name+".","I just booked a FREE trial session.",
+    "📅 "+dateNice+" at "+chosenSlot,"🎯 Goal: "+goal,
+    plan!=="Just the free trial"?"💪 Interested in: "+plan+" plan":null,
+    classNote?"🏋️ Class I'd like: "+classNote:null,
+    "Booking ref: "+ref].filter(Boolean).join("\n");
+  var box=$("#confirmBox");
+  box.innerHTML='<div class="tick">✓</div><h3>You\'re in, <span id="confirmName"></span>.</h3>'+
+    "<p>Free trial locked for <strong>"+dateNice+" at "+chosenSlot+"</strong>. On the live site, this exact message opens in WhatsApp to the gym — one tap and it's sent.</p>"+
+    '<p class="ref">REF · '+ref+"</p>"+
+    '<div class="wa"><div class="wa-head">WhatsApp preview · sends nothing in demo</div><div class="bubble"></div></div>'+
+    '<div class="row"><button type="button" class="btn btn-gold" id="copyMsg">Copy message</button>'+
+    '<button type="button" class="btn btn-ghost" id="againBtn">Book another</button></div>';
+  $("#confirmName",box).textContent=name.split(" ")[0];
+  $(".bubble",box).textContent=lines;
+  $("#trialForm").style.display="none";
+  box.classList.add("show");
+  box.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+  $("#copyMsg").addEventListener("click",function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lines).then(function(){toast("Message copied — paste it anywhere.")},
+        function(){toast("Copy blocked by the browser — long-press the message instead.")});
+    }else toast("Long-press the message to copy it.");
+  });
+  $("#againBtn").addEventListener("click",function(){
+    box.classList.remove("show");$("#trialForm").style.display="";classNote="";
+  });
+});
+
+/* ---------- reveal ---------- */
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}});
+},{threshold:.14});
+$$(".reveal").forEach(function(el){io.observe(el)});
+
+})();
+</script>
+</body>
+</html>
